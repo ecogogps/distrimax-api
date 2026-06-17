@@ -1,12 +1,22 @@
-import express from 'express';
-const app = express();
+import { start } from './config/server';
+import { testConnection } from './config/database';
+import logger from './utils/logger';
 
-app.get('/', (req, res) => {
-  const name = process.env.NAME || 'World';
-  res.send(`Hello ${name}!`);
-});
+// Start the application
+const startApp = async (): Promise<void> => {
+  try {
+    // Test database connection
+    await testConnection();
+    
+    // Start the Express server
+    start();
+    
+    logger.info('Distrimax API initialized successfully');
+  } catch (error) {
+    logger.error(`Failed to start application: ${error instanceof Error ? error.message : 'Unknown error'}`);
+    process.exit(1);
+  }
+};
 
-const port = parseInt(process.env.PORT || '3000');
-app.listen(port, () => {
-  console.log(`listening on port ${port}`);
-});
+// Run the application
+startApp();

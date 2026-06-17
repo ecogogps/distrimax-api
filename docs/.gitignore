@@ -1,0 +1,18 @@
+.aider*
+
+# Backend
+backend/node_modules/
+backend/dist/
+backend/build/
+backend/.env
+backend/logs/*
+!backend/logs/.gitkeep
+backend/coverage/
+
+# Common
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
